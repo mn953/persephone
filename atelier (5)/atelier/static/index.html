@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b3fd8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='9' width='16' height='11' rx='2.5'/%3E%3Cpath d='M9 9V4h6v5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <aside class="side" id="side" aria-label="Conversations">
+    <div class="brand"><span id="brand-mark"></span>Atelier</div>
+    <button class="btn block" id="new-chat" type="button"></button>
+    <nav class="convos" id="convos" aria-label="Historique"></nav>
+    <button class="btn quiet block" id="open-settings" type="button" style="justify-content:flex-start"></button>
+  </aside>
+
+  <main class="stage">
+    <header class="stage-head">
+      <button class="icon-btn only-narrow" id="toggle-side" type="button" aria-label="Ouvrir les conversations"></button>
+      <div class="model-pick">
+        <span class="led" id="ollama-led" data-s="off" title="Connexion à Ollama"></span>
+        <select id="model" aria-label="Modèle"></select>
+      </div>
+      <span class="grow" style="flex:1"></span>
+      <button class="btn quiet only-tight" id="toggle-rack" type="button"></button>
+    </header>
+
+    <div class="log" id="log" tabindex="-1"><div class="column" id="column"></div></div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="prompt" rows="1" placeholder="Écris un message" aria-label="Message"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Envoyer"></button>
+      </form>
+      <div class="composer-hint">Entrée pour envoyer, Maj + Entrée pour aller à la ligne.</div>
+    </div>
+  </main>
+
+  <aside class="rack" id="rack" aria-label="Outils"></aside>
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<!-- Réglages -->
+<dialog class="dlg narrow" id="dlg-settings">
+  <div class="dlg-head"><h2>Réglages</h2><button class="icon-btn" type="button" data-close aria-label="Fermer"></button></div>
+  <form method="dialog" id="settings-form" class="dlg-body"></form>
+  <div class="dlg-foot"><span class="grow"></span><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="settings-save">Enregistrer</button></div>
+</dialog>
+
+<!-- Éditeur de script -->
+<dialog class="dlg" id="dlg-editor">
+  <div class="dlg-head"><h2 id="editor-title">Nouvel outil</h2><button class="icon-btn" type="button" data-close aria-label="Fermer"></button></div>
+  <div class="dlg-body">
+    <div class="tools-row" id="editor-tools"></div>
+    <div class="ai-row" id="ai-row" hidden>
+      <input type="text" id="ai-desc" placeholder="Décris l'outil : « convertit des euros en dollars avec un taux réglable »" aria-label="Description de l'outil à générer">
+      <button class="btn primary" type="button" id="ai-go">Générer</button>
+    </div>
+    <div class="ai-out" id="ai-out" hidden></div>
+    <textarea class="code-area" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Script Python de l'outil"></textarea>
+    <div class="status" id="editor-status"></div>
+    <div id="editor-facts"></div>
+  </div>
+  <div class="dlg-foot">
+    <span class="grow" id="editor-hint" style="color:var(--muted);font-size:13px"></span>
+    <button class="btn" type="button" data-close>Annuler</button>
+    <button class="btn primary" type="button" id="editor-save">Enregistrer</button>
+  </div>
+</dialog>
+
+<!-- Aperçu d'un outil en grand (ex. calendrier) -->
+<dialog class="dlg wide" id="dlg-panel">
+  <div class="dlg-head"><h2 id="panel-title">Aperçu</h2><button class="icon-btn" type="button" id="panel-refresh" aria-label="Actualiser l'aperçu"></button><button class="icon-btn" type="button" data-close aria-label="Fermer"></button></div>
+  <div class="dlg-body flush" id="panel-body"></div>
+</dialog>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="/vendor/marked.min.js"></script>
+<script src="/vendor/purify.min.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "enabled": {
+    "mails": true,
+    "lire_page": true,
+    "html_css_specialist": true
+  },
+  "settings": {
+    "mails": {
+      "fournisseur": "gmail",
+      "serveur": "",
+      "adresse": "matteongom0@gmail.com",
+      "mot_de_passe": "dbov arok xjty oenc",
+      "dossier": "INBOX",
+      "nombre": 5,
+      "max_caracteres": 3000
+    }
+  }
+}
